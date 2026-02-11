@@ -459,7 +459,7 @@ def aplicar_clustering(_df):
             return 'Excelente'
         elif promedio >= 80:
             return 'Bueno'
-        elif promedio > 70:
+        elif promedio >= 70:
             return 'Regular'
         else:
             return 'En Riesgo'
@@ -844,11 +844,14 @@ elif pagina == "Guia de Estudio":
         
         datos_excelente = df_final[df_final['Clasificacion'] == 'Excelente']
         
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Promedio", f"{datos_excelente['Promedio_General'].mean():.1f}")
-        col2.metric("Horas Estudio/Sem", f"{datos_excelente['Horas_Estudio_Semanal'].mean():.1f}")
-        col3.metric("Asistencia", f"{datos_excelente['Porcentaje_Asistencia'].mean():.1f}%")
-        col4.metric("Tareas", f"{datos_excelente['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        if len(datos_excelente) > 0:
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("Promedio", f"{datos_excelente['Promedio_General'].mean():.1f}")
+            col2.metric("Horas Estudio/Sem", f"{datos_excelente['Horas_Estudio_Semanal'].mean():.1f}")
+            col3.metric("Asistencia", f"{datos_excelente['Porcentaje_Asistencia'].mean():.1f}%")
+            col4.metric("Tareas", f"{datos_excelente['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        else:
+            st.info("No hay datos para este perfil todavia")
         
         st.markdown("---")
         st.markdown("**Caracteristicas de este grupo:**")
@@ -877,11 +880,14 @@ elif pagina == "Guia de Estudio":
         
         datos_bueno = df_final[df_final['Clasificacion'] == 'Bueno']
         
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Promedio", f"{datos_bueno['Promedio_General'].mean():.1f}")
-        col2.metric("Horas Estudio/Sem", f"{datos_bueno['Horas_Estudio_Semanal'].mean():.1f}")
-        col3.metric("Asistencia", f"{datos_bueno['Porcentaje_Asistencia'].mean():.1f}%")
-        col4.metric("Tareas", f"{datos_bueno['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        if len(datos_bueno) > 0:
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("Promedio", f"{datos_bueno['Promedio_General'].mean():.1f}")
+            col2.metric("Horas Estudio/Sem", f"{datos_bueno['Horas_Estudio_Semanal'].mean():.1f}")
+            col3.metric("Asistencia", f"{datos_bueno['Porcentaje_Asistencia'].mean():.1f}%")
+            col4.metric("Tareas", f"{datos_bueno['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        else:
+            st.info("No hay datos para este perfil todavia")
         
         st.markdown("---")
         st.markdown("**Para llegar a Excelente:**")
@@ -902,11 +908,14 @@ elif pagina == "Guia de Estudio":
         
         datos_regular = df_final[df_final['Clasificacion'] == 'Regular']
         
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Promedio", f"{datos_regular['Promedio_General'].mean():.1f}")
-        col2.metric("Horas Estudio/Sem", f"{datos_regular['Horas_Estudio_Semanal'].mean():.1f}")
-        col3.metric("Asistencia", f"{datos_regular['Porcentaje_Asistencia'].mean():.1f}%")
-        col4.metric("Tareas", f"{datos_regular['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        if len(datos_regular) > 0:
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("Promedio", f"{datos_regular['Promedio_General'].mean():.1f}")
+            col2.metric("Horas Estudio/Sem", f"{datos_regular['Horas_Estudio_Semanal'].mean():.1f}")
+            col3.metric("Asistencia", f"{datos_regular['Porcentaje_Asistencia'].mean():.1f}%")
+            col4.metric("Tareas", f"{datos_regular['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        else:
+            st.info("No hay datos para este perfil todavia")
         
         st.markdown("---")
         st.warning("**Acciones necesarias:**")
@@ -927,11 +936,14 @@ elif pagina == "Guia de Estudio":
         
         datos_riesgo = df_final[df_final['Clasificacion'] == 'En Riesgo']
         
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Promedio", f"{datos_riesgo['Promedio_General'].mean():.1f}")
-        col2.metric("Horas Estudio/Sem", f"{datos_riesgo['Horas_Estudio_Semanal'].mean():.1f}")
-        col3.metric("Asistencia", f"{datos_riesgo['Porcentaje_Asistencia'].mean():.1f}%")
-        col4.metric("Tareas", f"{datos_riesgo['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        if len(datos_riesgo) > 0:
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("Promedio", f"{datos_riesgo['Promedio_General'].mean():.1f}")
+            col2.metric("Horas Estudio/Sem", f"{datos_riesgo['Horas_Estudio_Semanal'].mean():.1f}")
+            col3.metric("Asistencia", f"{datos_riesgo['Porcentaje_Asistencia'].mean():.1f}%")
+            col4.metric("Tareas", f"{datos_riesgo['Porcentaje_Tareas_Completadas'].mean():.1f}%")
+        else:
+            st.info("No hay datos para este perfil todavia")
         
         st.markdown("---")
         st.error("**ACCIONES INMEDIATAS:**")
